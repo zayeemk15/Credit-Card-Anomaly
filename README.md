@@ -1,4 +1,14 @@
+---
+title: Credit Card Anomaly Detection
+emoji: 💳
+colorFrom: blue
+colorTo: purple
+sdk: docker
+app_port: 7860
+---
+
 # Documentation
+
 
 Welcome to the Credit Card Anomaly Detection System documentation. This folder contains comprehensive guides to help you install, use, and understand the system.
 
