@@ -2,3 +2,4 @@ creditcard_original.csv filter=lfs diff=lfs merge=lfs -text
 data/creditcard_original.csv filter=lfs diff=lfs merge=lfs -text
 isolation_forest_model.pkl filter=lfs diff=lfs merge=lfs -text
 lof_model.pkl filter=lfs diff=lfs merge=lfs -text
+model/isolation_forest_model.pkl filter=lfs diff=lfs merge=lfs -text
