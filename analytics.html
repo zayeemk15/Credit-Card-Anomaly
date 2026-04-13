@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Card Anomaly Detection - Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Anomaly<span class="highlight">Detect</span></h2>
+                <p>Credit Card Fraud Detection</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="/upload" class="nav-item">
+                    <span class="nav-icon">📁</span>
+                    Upload Data
+                </a>
+                <a href="/analytics" class="nav-item active">
+                    <span class="nav-icon">📈</span>
+                    Analytics
+                </a>
+                <a href="/" class="nav-item">
+                    <span class="nav-icon">⚠️</span>
+                    Anomalies
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">⚙️</span>
+                    Settings
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <header class="navbar">
+                <div class="navbar-left">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search analytics...">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                </div>
+                <div class="navbar-right">
+                    <button class="theme-toggle" onclick="toggleTheme()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                    <div class="user-profile">
+                        <span class="user-avatar">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </span>
+                        <span class="user-name" onclick="openAboutMe()" style="cursor: pointer;">About Me</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Analytics Content -->
+            <div class="analytics-content">
+                <!-- Filters -->
+                <div class="filters-section">
+                    <div class="filter-group">
+                        <label>Date Range:</label>
+                        <input type="date" id="date-start">
+                        <span>to</span>
+                        <input type="date" id="date-end">
+                    </div>
+                    <div class="filter-group">
+                        <label>User ID:</label>
+                        <select id="user-filter">
+                            <option value="">All Users</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Category:</label>
+                        <select id="category-filter">
+                            <option value="">All Categories</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary" onclick="applyFilters()">Apply Filters</button>
+                </div>
+
+                <!-- Analytics Charts -->
+                <div class="analytics-grid">
+                    <!-- Transaction Distribution -->
+                    <div class="chart-card large">
+                        <div class="chart-header">
+                            <h3>Transaction Amount Distribution</h3>
+                            <button class="btn-refresh" onclick="refreshDistribution()">🔄</button>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="distributionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Category Breakdown -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Category Breakdown</h3>
+                            <button class="btn-refresh" onclick="refreshCategoryChart()">🔄</button>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Time Analysis -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Transaction Time Analysis</h3>
+                            <button class="btn-refresh" onclick="refreshTimeAnalysis()">🔄</button>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="timeAnalysisChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- User Statistics -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Top Users by Transactions</h3>
+                            <button class="btn-refresh" onclick="refreshUserStats()">🔄</button>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="userStatsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Anomaly Score Distribution -->
+                    <div class="chart-card large">
+                        <div class="chart-header">
+                            <h3>Anomaly Score Distribution</h3>
+                            <button class="btn-refresh" onclick="refreshScoreDistribution()">🔄</button>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="scoreDistributionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Feature Importance -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Feature Importance</h3>
+                            <button class="btn-refresh" onclick="refreshFeatureImportance()">🔄</button>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="featureImportanceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Statistics -->
+                <div class="stats-section">
+                    <div class="section-header">
+                        <h3>Detailed Statistics</h3>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h4>Total Volume</h4>
+                            <p class="stat-value" id="total-volume">$0</p>
+                            <span class="stat-change positive">+0%</span>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Average Transaction</h4>
+                            <p class="stat-value" id="avg-transaction">$0</p>
+                            <span class="stat-change positive">+0%</span>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Peak Hour</h4>
+                            <p class="stat-value" id="peak-hour">--:--</p>
+                            <span class="stat-change">Most active time</span>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Unique Users</h4>
+                            <p class="stat-value" id="unique-users">0</p>
+                            <span class="stat-change">Active accounts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+
+    <!-- About Me Modal -->
+    <div id="about-modal" class="about-modal">
+        <div class="about-modal-content">
+            <div class="about-modal-header">
+                <h2>About Me</h2>
+                <button class="close-modal" onclick="closeAboutMe()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="about-modal-body">
+                <div class="about-avatar">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </div>
+                <h3 class="about-name">Sayed Mohd zayeem Khateeb</h3>
+                <p class="about-title">AI & Data Science Engineer</p>
+                <p class="about-description">
+                    AI & Data Science Engineer with expertise in anomaly detection and predictive analytics. Experienced in building real-time ML systems using Python and unsupervised learning techniques to detect unusual patterns in financial transactions.
+                </p>
+                <div class="about-links">
+                    <a href="https://www.linkedin.com/in/zayeemkhateeb" target="_blank" class="about-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                        </svg>
+                        LinkedIn
+                    </a>
+                    <a href="mailto:zayeem.s.khateeb@gmail.com" class="about-link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        Email
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openAboutMe() {
+            document.getElementById('about-modal').style.display = 'flex';
+        }
+
+        function closeAboutMe() {
+            document.getElementById('about-modal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('about-modal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
